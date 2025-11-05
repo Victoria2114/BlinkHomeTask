@@ -1,0 +1,8 @@
+appId: com.heyblink.blink
+name: Close Keyboard (robust)
+---
+# tap at back button id
+- tapOn:
+    id: "com.android.systemui:id/back"
+
+

@@ -1,0 +1,25 @@
+﻿appId: com.heyblink.blink
+name: Blink Full Suite
+---
+- runFlow:
+    file: flows/launch_app.yaml
+- runFlow:
+    file: flows/verify_login_screen.yaml
+    optional: true
+- runFlow:
+    file: flows/login_fail.yaml
+    optional: true
+- runFlow:
+    file: flows/login_success.yaml
+- runFlow:
+    file: flows/order_success.yaml
+    optional: true
+- runFlow:
+    file: flows/order_fail.yaml
+    optional: true
+
+
+
+
+
+

@@ -1,0 +1,43 @@
+appId: com.heyblink.blink
+name: Login Success Flow
+---
+# 1) Launch the app
+- runFlow: launch_app.yaml
+
+# 2) Enter email
+- tapOn: { id: "login_email" }
+- inputText: ${BLINK_EMAIL}
+
+# 3) Enter password
+- tapOn: { id: "login_password" }
+- inputText: ${BLINK_PASSWORD}
+
+# 4) Click at the "eye" to show password (optional)
+- tapOn:
+    point: "85%, 56%"
+
+# 5) Verify the password is visible 
+- assertVisible:
+    text: ${BLINK_PASSWORD}
+
+# 6) Close the keyboard   
+- runFlow: helpers/close_keyboard.yaml
+
+# 7) Tap on the "Login" button
+- tapOn:
+    point: "50%,83%"
+
+# 8) Dismiss the Android "save password" msg if it appears
+- tapOn:
+    id: "android:id/autofill_save_no"
+
+# 9) Verify successful login
+- retry:
+    maxRetries: 3
+    commands:
+      - assertVisible:
+          text: "מצב החשבון שלי" # or any element/text from the home screen after login
+
+# 10) Take a screenshot
+- takeScreenshot: after_login
+

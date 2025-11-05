@@ -1,0 +1,64 @@
+appId: com.heyblink.blink
+name: Order Placement - Happy Flow
+---
+# 1) Login (reuse your existing reusable flow)
+- runFlow: login_success.yaml
+
+# 2) Open search
+- tapOn:
+    point: "50%,89%" #icon "search" in the bottom main screen menu          
+- tapOn:
+    id: "find_search_button" #search input field
+
+# 3) Type query and select first result
+- inputText: "Nayax"
+- pressKey: enter   
+- tapOn:
+     "NYAX"
+
+- assertVisible:
+    id: "stock_buy_button"
+
+# 4) Tap BUY
+- tapOn:
+    id: "stock_buy_button"
+
+# 5) Choose amount and confirm the buy order
+- assertVisible:
+    id: "trade_amount_display"
+- tapOn: 
+     "1"
+- tapOn:
+    id: "trade_proceed_button"
+- assertVisible:
+    text: "‏$1.00"
+- tapOn:
+    text: "קניה"
+    index: 1
+
+# 6) Verify we have new order in "My waiting Orders" if it still waiting for execution
+- tapOn:
+    id: "portfolio_my_orders_button"
+- tapOn:
+    id: "orders_to_execute_tab"
+- assertVisible:
+    text: "NYAX"
+    optional: true
+    text: "ממתין לאישור" #status of the order
+    optional: true
+    text: "‏$1.00"
+    optional: true
+    text: "קניה"
+    optional: true
+
+# 7) Verify we have new order in "My executed Orders" if it was executed immediately
+- tapOn:
+    id: "executed_orders_tab"
+- assertVisible:
+    text: "NYAX"    
+    optional: true
+    text: "‏$1.00"
+    optional: true
+    text: "קניה"
+    optional: true
+    

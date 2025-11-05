@@ -1,0 +1,21 @@
+appId: com.heyblink.blink
+name: Verify Login Screen
+---
+- runFlow: launch_app.yaml
+
+- assertVisible:
+    id: "login_password"
+
+- assertVisible:
+    id: "forgot_password_button"
+
+- assertVisible:
+    text: "עזרה"
+
+- assertVisible:
+    text:"הרשמה"
+
+- assertVisible:
+    text: "טוב לראות אותך"
+
+- takeScreenshot: login_screen_verified

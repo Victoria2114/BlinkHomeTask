@@ -1,0 +1,35 @@
+appId: com.heyblink.blink
+name: Order Placement - Happy Flow
+---
+# 1) Login (reuse your existing reusable flow)
+- runFlow: login_success.yaml
+
+# 2) Open search
+- tapOn:
+    point: "50%,89%" #icon "search" in the bottom main screen menu          
+- tapOn:
+    id: "find_search_button" #search input field
+
+# 3) Type query and select first result
+- inputText: "Nayax"
+- pressKey: enter   
+- tapOn:
+     "NYAX"
+
+- assertVisible:
+    id: "stock_buy_button"
+
+# 4) Tap BUY
+- tapOn:
+    id: "stock_sell_button"
+
+# 5) Try to sell the anount that we don't actually have
+- assertVisible:
+    id: "trade_amount_display"
+- tapOn:
+    id: "keyboard_button_5"
+- tapOn: "0"
+- tapOn: "0"
+
+- assertVisible:
+    text: "הכמות שהזנת גבוהה ממה שיש לך בפועל"

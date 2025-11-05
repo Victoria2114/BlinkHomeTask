@@ -1,0 +1,10 @@
+appId: com.heyblink.blink
+name: Blink Launch Test
+---
+- launchApp:
+    clearState: false
+
+- assertVisible:
+    id: "login_email"
+
+

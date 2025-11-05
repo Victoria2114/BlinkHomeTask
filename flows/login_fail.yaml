@@ -1,0 +1,47 @@
+appId: com.heyblink.blink
+name: Login Failure Flow
+---
+
+# 1) Launch the app
+- runFlow: launch_app.yaml
+
+# 2) Type invalid email (missing @)
+- tapOn: { id: "login_email" }
+- inputText: "wrongemail.com"
+
+# 3) Immediately check error message (invalid email)
+- retry:
+    maxRetries: 2
+    commands:
+      - assertVisible:
+          text: "מייל לא תקין" 
+
+# 4) Fix email (valid this time)
+- tapOn: { id: "login_email" }
+- longPressOn: { id: "login_email" }
+- tapOn: { id: "android:id/selectAll", optional: true }
+- eraseText
+- inputText: ${BLINK_EMAIL}
+
+# 5) Type invalid password
+- tapOn: { id: "login_password" }
+- inputText: "wrongpassword"
+
+# 6) Close the keyboard 
+- runFlow: helpers/close_keyboard.yaml
+
+# 7) Tap on the "Login" button
+- tapOn:
+    point: "50%,83%"
+
+# 8) Verify wrong credentials message
+- retry:
+    maxRetries: 2
+    commands:
+      - assertVisible:
+          text: "נראה שאחד הפרטים לא נכון.
+
+                 כל האותיות והמספרים במקום?"
+
+# 9) Take a screenshot
+- takeScreenshot: login_failed
